@@ -54,6 +54,7 @@ ESProject/
 
 ### 1. Load the Device Tree Overlay
 ```bash
+cd ESProject
 dtc -@ -I dts -O dtb -o mpu6050.dtbo mpu6050-overlay.dts
 sudo dtoverlay mpu6050.dtbo
 
@@ -79,7 +80,7 @@ sudo nohup ./fan_vibration_rt > fan_log.txt 2>&1 &
 
 ## Log Format & Visualization
 
-Sample lines from `fan_log.txt`:
+Sample lines from `ESProject/fan_log.txt`:
 ```text
 [Frame 1] RMS: 12.45 Hz: 150.2 Score: 0.85 Latency: 2.3ms Events: 0
 ...
@@ -98,13 +99,13 @@ python3 plot_score_live.py fan_log.txt
 ```
 
 <p align="center">
-  <img src="fan_log_charts/score_line.png" alt="Anomaly score over time" width="48%" />
-  <img src="fan_log_charts/rt_latency_line.png" alt="Real-time scheduling latency" width="48%" />
+  <img src="ESProject/fan_log_charts/score_line.png" alt="Anomaly score over time" width="48%" />
+  <img src="ESProject/fan_log_charts/rt_latency_line.png" alt="Real-time scheduling latency" width="48%" />
 </p>
 
 ---
 
-## Key Parameters (`main.c`)
+## Key Parameters (`ESProject/main.c`)
 
 ```c
 #define SAMPLING_RATE      1000   // 1 kHz
@@ -119,5 +120,5 @@ python3 plot_score_live.py fan_log.txt
 
 ## Slides
 
-- [Project Proposal](./Embedded%20System%20proposal.pptx)
-- [Final Presentation](./project_result_presentation.pptx)
+- [Project Proposal](./ESProject/Embedded%20System%20proposal.pptx)
+- [Final Presentation](./ESProject/project_result_presentation.pptx)
